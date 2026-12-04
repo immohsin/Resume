@@ -9,11 +9,11 @@
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \raggedright
-\newcommand{\sectionline}[1]{\par\addvspace{11pt}{\sffamily\bfseries\color{accent}\small\MakeUppercase{#1}}\par\vspace{2pt}{\color{accent}\hrule height 0.5pt}\vspace{5pt}}
+\newcommand{\sectionline}[1]{\par\addvspace{9pt}{\sffamily\bfseries\color{accent}\small\MakeUppercase{#1}}\par\vspace{2pt}{\color{accent}\hrule height 0.5pt}\vspace{5pt}}
 \newcommand{\employer}[1]{{\sffamily\bfseries\large #1}\par}
 \newcommand{\role}[2]{{\itshape #1}\hfill{\small\color{muted}#2}\par}
 \newcommand{\contactsep}{\enspace\textperiodcentered\enspace}
-\setlist[itemize]{leftmargin=1.25em,label=\textbullet,itemsep=4pt,parsep=0pt,topsep=4pt,partopsep=0pt}
+\setlist[itemize]{leftmargin=1.25em,label=\textbullet,itemsep=3pt,parsep=0pt,topsep=4pt,partopsep=0pt}
 
 \begin{document}
 {\sffamily\bfseries\fontsize{30}{32}\selectfont Mohsin Mumtaz}\par\vspace{3pt}
@@ -28,10 +28,11 @@
 \vspace{3pt}
 Joined Kognitos as one of its first 10 employees. Built core services for the automation platform and worked directly with enterprise customers to understand their workflows, define requirements, and turn those requirements into working proofs of concept.\par
 \begin{itemize}
-\item Led the platform engineering team responsible for delivering and supporting the Kognitos platform. Oversaw the rollout of Automation Lifecycle and coordinated GraphQL performance improvements alongside ongoing feature releases.
-\item Built and own Workbench, Kognitos's human-in-the-loop service for resuming pending work. Source systems submit pending work to Workbench asynchronously. Agents built with Kognitos's internal agent harness then help users prepare and review repairs and resume the affected runs.
-\item Designed and built Jeeves, Kognitos's core run orchestrator, from scratch in Rust. It manages every run from creation through worker dispatch, execution tracking, and completion. Made each state independently recoverable from PostgreSQL so the reviver can safely reissue a lost Kafka command. Runs resume automatically without manual restarts or duplicate execution.
-\item Migrated platform authentication from AWS Cognito to Auth0 and enabled enterprise single sign-on (SSO), allowing customers to access Kognitos through their existing corporate identity providers, thereby making the platform enterprise-ready.
+\item \textbf{Led the platform engineering team} responsible for delivering and supporting the Kognitos platform. Oversaw the rollout of Automation Lifecycle and coordinated GraphQL performance improvements alongside ongoing feature releases.
+\item Built the multi-agent resolution workflow that helps operators debug and provide resolution steps for runs. Contributed to the learning system that lets agents reapply durable fixes created and audited by users.
+\item Built and own Kognitos's core human-in-the-loop service for exceptions and pending work. Operators can now \textbf{resolve exceptions in batches} by reviewing a shared repair and resuming affected runs together. Previously, each paused run required individual attention.
+\item \textbf{Built Kognitos's core run orchestrator} from scratch in Rust. It manages the full run lifecycle and uses PostgreSQL state to retry lost Kafka commands automatically without duplicating execution.
+\item Migrated platform authentication from \textbf{AWS Cognito to Auth0} and enabled enterprise single sign-on (SSO), allowing customers to access Kognitos through their existing corporate identity providers, thereby making the platform enterprise-ready.
 \end{itemize}
 
 \vspace{3pt}
