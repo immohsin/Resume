@@ -13,7 +13,7 @@
 \newcommand{\employer}[1]{{\sffamily\bfseries\large #1}\par}
 \newcommand{\role}[2]{{\itshape #1}\hfill{\small\color{muted}#2}\par}
 \newcommand{\contactsep}{\enspace\textperiodcentered\enspace}
-\setlist[itemize]{leftmargin=1.25em,label=\textbullet,itemsep=3pt,parsep=0pt,topsep=4pt,partopsep=0pt}
+\setlist[itemize]{leftmargin=1.25em,label=\textbullet,itemsep=2pt,parsep=0pt,topsep=3pt,partopsep=0pt}
 
 \begin{document}
 {\sffamily\bfseries\fontsize{30}{32}\selectfont Mohsin Mumtaz}\par\vspace{3pt}
@@ -29,7 +29,7 @@
 Joined Kognitos as one of its first 10 employees. Built core services for the automation platform and worked directly with enterprise customers to understand their workflows, define requirements, and turn those requirements into working proofs of concept.\par
 \begin{itemize}
 \item \textbf{Led the platform engineering team} responsible for delivering and supporting the Kognitos platform. Oversaw the rollout of Automation Lifecycle and coordinated GraphQL performance improvements alongside ongoing feature releases.
-\item Built the multi-agent resolution workflow that helps operators debug and provide resolution steps for runs. Contributed to the learning system that lets agents reapply durable fixes created and audited by users.
+\item Built Astral, a multi-agent resolution agent that helps operators debug and provide resolution steps for runs. Added semantic search and retrieval tools to the agent learning service so Astral could find and reapply user-audited fixes. Automation runs with a matching fix could \textbf{resume autonomously}, eliminating the need for operators to resolve the same issue again.
 \item Built and own Kognitos's core human-in-the-loop service for exceptions and pending work. Operators can now \textbf{resolve exceptions in batches} by reviewing a shared repair and resuming affected runs together. Previously, each paused run required individual attention.
 \item \textbf{Built Kognitos's core run orchestrator} from scratch in Rust. It manages the full run lifecycle and uses PostgreSQL state to retry lost Kafka commands automatically without duplicating execution.
 \item Migrated platform authentication from \textbf{AWS Cognito to Auth0} and enabled enterprise single sign-on (SSO), allowing customers to access Kognitos through their existing corporate identity providers, thereby making the platform enterprise-ready.
