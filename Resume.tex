@@ -1,187 +1,64 @@
-%-------------------------
-% Author : Mohsin Mumtaz
-%------------------------
-
-\documentclass[letterpaper,11pt]{article}
-
-\usepackage{latexsym}
-\usepackage[empty]{fullpage}
-\usepackage{titlesec}
-\usepackage{marvosym}
-\usepackage[usenames,dvipsnames]{color}
-\usepackage{verbatim}
-\usepackage{enumitem}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.62in,bottom=0.55in,left=0.72in,right=0.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,enumitem,xcolor}
 \usepackage[hidelinks]{hyperref}
-\usepackage{fancyhdr}
-
-
-\pagestyle{fancy}
-\fancyhf{} % clear all header and footer fields
-\fancyfoot{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
-
-% Adjust margins
-\addtolength{\oddsidemargin}{-0.5in}
-\addtolength{\evensidemargin}{-0.5in}
-\addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-.5in}
-\addtolength{\textheight}{1.0in}
-
-\urlstyle{same}
-
-\raggedbottom
+\hypersetup{pdftitle={Mohsin Mumtaz - Resume},pdfauthor={Mohsin Mumtaz}}
+\definecolor{accent}{HTML}{17576A}
+\definecolor{muted}{HTML}{425463}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
 \raggedright
-\setlength{\tabcolsep}{0in}
-
-% Sections formatting
-\titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
-
-%-------------------------
-% Custom commands
-\newcommand{\resumeItem}[2]{
-  \item\small{
-    \textbf{#1}{: #2 \vspace{-2pt}}
-  }
-}
-
-\newcommand{\resumeSubheading}[4]{
-  \vspace{-1pt}\item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-5pt}
-}
-
-\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
-
-\renewcommand{\labelitemii}{$\circ$}
-
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
-
-%-------------------------------------------
-%%%%%%  CV STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
+\newcommand{\sectionline}[1]{\par\addvspace{11pt}{\sffamily\bfseries\color{accent}\small\MakeUppercase{#1}}\par\vspace{2pt}{\color{accent}\hrule height 0.5pt}\vspace{5pt}}
+\newcommand{\employer}[1]{{\sffamily\bfseries\large #1}\par}
+\newcommand{\role}[2]{{\itshape #1}\hfill{\small\color{muted}#2}\par}
+\newcommand{\contactsep}{\enspace\textperiodcentered\enspace}
+\setlist[itemize]{leftmargin=1.25em,label=\textbullet,itemsep=4pt,parsep=0pt,topsep=4pt,partopsep=0pt}
 
 \begin{document}
+{\sffamily\bfseries\fontsize{30}{32}\selectfont Mohsin Mumtaz}\par\vspace{3pt}
+{\small Bengaluru, India\contactsep\href{mailto:mohsinmumtaz21@gmail.com}{mohsinmumtaz21@gmail.com}\contactsep
+\href{tel:+919738226982}{+91 97382 26982}\contactsep
+\href{https://github.com/immohsin}{GitHub}\contactsep
+\href{https://www.linkedin.com/in/mohsin-mumtaz-680915ab}{LinkedIn}}\par
 
-%----------HEADING-----------------
-\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
-  \textbf{\Large Mohsin Mumtaz} & Email : \href{mailto:}{mohsinmumtaz21@gmail.com}\\
-   \href{https://github.com/immohsin}{\underline{Github}} 
-   \href{https://www.linkedin.com/in/mohsin-mumtaz-680915ab}{\underline{LinkedIn}}  
-   \href{https://medium.com/@im_mohsin}{\underline{Medium}} 
-   \href{https://immohsin.hashnode.dev/}{\underline{Hashnode}} & Mobile : +91 9738226982
-\end{tabular*}
+\sectionline{Experience}
+\employer{Kognitos}
+\role{Member of Technical Staff}{May 2022 -- Present}
+\vspace{3pt}
+Joined Kognitos as one of its first 10 employees. Built core services for the automation platform and worked directly with enterprise customers to understand their workflows, define requirements, and turn those requirements into working proofs of concept.\par
+\begin{itemize}
+\item Led the platform engineering team responsible for delivering and supporting the Kognitos platform. Oversaw the rollout of Automation Lifecycle and coordinated GraphQL performance improvements alongside ongoing feature releases.
+\item Built and own Workbench, Kognitos's human-in-the-loop service for resuming pending work. Source systems submit pending work to Workbench asynchronously. Agents built with Kognitos's internal agent harness then help users prepare and review repairs and resume the affected runs.
+\item Designed and built Jeeves, Kognitos's core run orchestrator, from scratch in Rust. It manages every run from creation through worker dispatch, execution tracking, and completion. Made each state independently recoverable from PostgreSQL so the reviver can safely reissue a lost Kafka command. Runs resume automatically without manual restarts or duplicate execution.
+\item Migrated platform authentication from AWS Cognito to Auth0 and enabled enterprise single sign-on (SSO), allowing customers to access Kognitos through their existing corporate identity providers, thereby making the platform enterprise-ready.
+\end{itemize}
 
-%-----------EXPERIENCE-----------------
-\section{Experience}
-  \resumeSubHeadingListStart
+\vspace{3pt}
+\employer{Slang Labs}
+\role{Senior Software Engineer}{Sep 2021 -- May 2022}
+\role{Software Engineer}{Sep 2018 -- Sep 2021}
+\begin{itemize}
+\item Led development of the voice assistant web SDK as customer integrations and end-user adoption \textbf{doubled}. Delivered support for financial services that helped secure a proof of concept with a large financial institution.
+\item Built a multilevel cache that improved performance of the core language inference service by \textbf{nearly 25\%}. \href{https://levelup.gitconnected.com/layer-your-cache-system-like-a-wedding-cake-5a2badb177ef}{\textcolor{accent}{Engineering write-up}}
+\end{itemize}
 
-    \resumeSubheading
-      {Slanglabs}{Bangalore}
-      {Senior Software Engineer}{Sept 2021 - Present}
-      \resumeItemListStart
-        \resumeItem{Web SDK}
-         {Lead Web SDK product development and road map. During this period there was 2x improvement in customer integration and end user adoption.}
-        \resumeItem{NLU Intent Processor}
-         {Built new way of processing intent on Slanglabs web SDK. This provided flexibility to handle entity resolution independently by apps.}
-        \resumeItem{Built new Domains}
-         {Designed and implemented the new domain for web assistant sdk in tight deadline. It helped us secure POC and subsequent integration opportunity with large financial institution.}
-        \resumeItem{Conva Backend Platform}
-         {Designed and Implemented API's for Slanglabs new Conva platform. Conva significantly reduced turnaround time  in building, managing and integrating voice assistant.}
-        \resumeItem{Notification system for NLU assistant training}
-         {Implemented SSE using google pubsub to notify assistant training status to console.}
-        \resumeItem{SKU Upload}
-         {Designed and Implemented support for uploading large SKU data for assistant training. This resulted is over \textbf{50\%} improvement in page loads }
-      \resumeItemListEnd
+\vspace{3pt}
+\employer{DoSelect}
+\role{Software Engineering Intern}{Jan 2018 -- Aug 2018}
+\begin{itemize}
+\item Built an API that let enterprise customers retrieve earlier revisions of assessment solutions. Automated deployment and reporting tasks with Celery and RabbitMQ.
+\end{itemize}
 
-    \resumeSubheading
-      {Slanglabs}{Bangalore}
-      {Software Engineer}{Sept 2018 - Sept 2021}
-      \resumeItemListStart
-        \resumeItem{Cache \href{https://www.slanglabs.in/blog/layer-your-cache-system-like-a-wedding-cake}{\underline{(blog link)}}}
-          {Built Multi level cache to improve slang core inference performance by almost \textbf{25\%}.}
-        \resumeItem{Analytics Microservice}
-         {Built and scaled analytic ingestion pipeline to handle peak traffic.}
-        \resumeItem{Database}
-          {Designed and Implemented postgress database for slang micro services from the flat files that ever earlier used to store data and performed optimization to handle concurrent requests.}
-        \resumeItem{Magento 2 Extension }
-          {Implemented Magneto 2 extension that enable developers to add Slanglabs voice assistant to any online store with zero code implementation.}
-        \resumeItem{E2E testing infra}
-          {Built entire e2e testing infra using Cypress for slang console which contributed to quicker release cycle.}
-      \resumeItemListEnd
+\sectionline{Patent applications}
+\begin{itemize}
+\item \textbf{Automation upgrades.} Preserve business rules and their context in natural language so a new platform version can regenerate the automation. \href{https://patents.google.com/patent/US20240362424A1/en}{\textcolor{accent}{US 2024/0362424 A1}}
+\item \textbf{Run history and replay.} Let an operator inspect the values used at each step, correct an earlier value, and resume execution from that point. \href{https://patents.google.com/patent/US20240362425A1/en}{\textcolor{accent}{US 2024/0362425 A1}}
+\item \textbf{Learning from operator input.} When a step fails, the automation asks the operator a targeted question and uses the answer to retry that step. \href{https://patents.google.com/patent/US20250139388A1/en}{\textcolor{accent}{US 2025/0139388 A1}}
+\end{itemize}
 
-
-    \resumeSubheading
-      {Doselect}{Bangalore}
-      {Software Engineering Intern}{Jan 2018 - August 2018}
-      \resumeItemListStart
-        \resumeItem{Infrastructure tool}
-          {Service to run deployments and metrics generations. Involved in building the tool from scratch and building utilities for effiecient report generation. Implemented asynchronous tasks using celery and RabbitMq.}
-        \resumeItem{RestFul API}
-          {Built API to get solution revisions of the problems used by partner companies, built using tastypie framework. The feature is live and in production.}
-        \resumeItem{Mail Notifications}
-          {Built feature for platform users to receive periodic email notification about users activity.}
-        \resumeItem{User Management API}
-          {Core service for managing the user and user permissions from easy to use dashboard.}
-      \resumeItemListEnd
-
-  \resumeSubHeadingListEnd
-
-
-%--------PROGRAMMING SKILLS------------
-\section{Programming Skills}
-  \resumeSubHeadingListStart
-    \item{
-      \textbf{Languages}{: Python, Golang, Javascript, Java}
-     }
-    \item{
-      \textbf{Technologies}{: AWS, GCP, Firebase, Web Development, Docker, CircleCi}
-    }
-    \item{
-      \textbf{Libraries and Framework}{: Tornado, Django, Flask, Celery}
-    }
-  \resumeSubHeadingListEnd
- 
- 
-%-----------EDUCATION-----------------
-\section{Education}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-        {Ramaiah Institute Of Technology}{Bangalore,}
-        {Master of Computer Application;  CGPA: 8.35}{July. 2018}
-  \resumeSubHeadingListEnd
-
-
-%-----------PROJECTS-----------------
-\section{Projects}
-  \resumeSubHeadingListStart
-      \resumeSubItem{Speech Recognition \href{https://medium.com/@im_mohsin/speech-to-text-in-python-c344725b55a9}{\underline{(blog link)}}}
-      {A Speech to Text web application developed using python/django that  performs streaming and non-streaming services.}
-    \resumeSubItem{Offline/Online indicator service}
-      {Building a simple service which notifies if a user is offline/online during chat. The service is load balanced using nginx and stores user status in redis.}
-    \resumeSubItem{Vehicle Tracking System}
-      {Arduino device to track vehicle with complete gps sensors and store location data in google firebase for access through web and mobile app interface.}
-    \resumeSubItem{Image Management API}
-      {Rest API with GET, POST, PATCH request methods to save and retrieve images from the local file system stored by the API service. Developed using Python and Django Rest Framework.}
-  \resumeSubHeadingListEnd
-
-
-%-----------Awards & Extra Curricular-----------------
-\section{Awards and Extra Curricular}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-        {Recognition for building productivity tool}{Slanglabs}
-        {Built a docker-compose tool that helps developer run entire slanglabs tech stack with a single command.}{Jan 2021}
-    \resumeSubheading
-        {2nd Place in Payse Hackathon}{Nucleus Software}
-        {Won online hackathon sponsored by nucleus software to find loopholes in their payment system.}{March 2019}
-  \resumeSubHeadingListEnd
+\sectionline{Technical skills}
+\textbf{Languages}\enspace Python, Rust, Go, JavaScript, SQL\par
+\textbf{Backend and infrastructure}\enspace PostgreSQL, Kafka, gRPC, GraphQL, AWS, Terraform, Kubernetes, Docker
 
 \end{document}
